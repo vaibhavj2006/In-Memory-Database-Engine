@@ -95,24 +95,5 @@ HPX replaces `std::thread` with lightweight user-space tasks:
 
 This means thousands of concurrent transactions can be submitted as HPX tasks
 without the overhead of spawning OS threads per transaction.
-
-## Interview talking points
-
-1. **Why B-Tree for range queries?** Hash maps can't do ordered scans. B-Tree
-   keeps keys sorted, so range(lo, hi) is O(log n + k) vs O(n) full scan.
-
-2. **Why extendible hashing?** Avoids rehashing the entire table on resize.
-   Only splits individual buckets, keeping most entries in place.
-
-3. **How does deadlock detection work?** We maintain a wait-for graph where
-   edge A→B means "transaction A is waiting for a lock held by B". A deadlock
-   is a cycle in this graph. We detect it with DFS before blocking.
-
-4. **What's the WAL for?** In a real system, WAL lets you recover committed
-   transactions after a crash by replaying the log. Here it records every
-   write with an LSN (log sequence number).
-
-5. **Why HPX over std::thread?** HPX's work-stealing scheduler means idle
-   threads steal tasks from busy threads. For a database with thousands of
    short-lived transactions, this is far more efficient than spawning an
    OS thread per transaction.
